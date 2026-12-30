@@ -6,7 +6,7 @@ export default function Hero() {
     const [inView, setInView] = useState(false);
 
     useEffect(() => {
-        const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: .35 });
+        const io = new IntersectionObserver((entries) => setInView(entries.at(-1).isIntersecting), { threshold: .35 });
         if (heroRef.current) io.observe(heroRef.current);
         return () => io.disconnect();
     }, []);
