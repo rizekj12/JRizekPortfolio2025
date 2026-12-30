@@ -138,4 +138,7 @@
   .shots {
     min-height: 400px;
   }
+  .mainShot {
+    border-radius: 31px;
+  }
 }
