@@ -1,4 +1,6 @@
 // src/data/projects.js
+// live / repo: full URL, or null to hide that link.
+// featured: true gives a project a full-width card above the others.
 export const PROJECTS = [
   {
     id: "tokyoboyz",
@@ -7,8 +9,8 @@ export const PROJECTS = [
     description:
       "Trip microsite with routes, maps, and schedule. Focus on UX, mobile-first, and clean typography.",
     tech: ["React", "Vite"],
-    live: "#",
-    repo: "#",
+    live: null,
+    repo: null,
   },
   {
     id: "pipeline-ci",
@@ -18,7 +20,7 @@ export const PROJECTS = [
       "Hardened CI pipelines with caching, artifact storage, and lint/test gating to speed up merges.",
     tech: ["GitHub Actions", "Docker"],
     live: null,
-    repo: "#",
+    repo: null,
   },
   {
     id: "component-lib",
@@ -27,7 +29,7 @@ export const PROJECTS = [
     description:
       "Reusable React component library with docs and Storybook-like playground.",
     tech: ["React", "TypeScript"],
-    live: "#",
-    repo: "#",
+    live: null,
+    repo: null,
   },
 ];
