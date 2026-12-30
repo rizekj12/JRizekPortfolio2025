@@ -26,4 +26,14 @@ export const PROJECTS = [
       inset: { src: "/imgs/triptai/chat.webp", width: 700, height: 726, alt: "TriptAi planning chat asking about the trip" },
     },
   },
+  {
+    id: "dental-site",
+    title: "Portfolio Site for a Dentist",
+    tags: ["Client Site"],
+    description:
+      "A site in Spanish and English for a dentist in Cali, Colombia, with services, a photo gallery and news. A private admin page handles updates: post news, add photos and drag them into order.",
+    tech: ["React", "Vite", "Material UI", "Firebase", "GitHub Actions"],
+    live: null,
+    repo: null,
+  },
 ];

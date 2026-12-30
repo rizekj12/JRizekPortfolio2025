@@ -133,3 +133,9 @@
     border-radius: 11px;
   }
 }
+/* Stacked but wide: a taller picture, so the chat stays clear of the trip's title */
+@media (min-width: 600px) and (max-width: 1000px) {
+  .shots {
+    min-height: 400px;
+  }
+}

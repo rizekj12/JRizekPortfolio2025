@@ -25,7 +25,7 @@ export default function Projects() {
                 <ul role="list" className={styles.grid}>
                     {FEATURED.map((p) => <FeaturedProject key={p.id} project={p} />)}
                     {OTHERS.map((p) => (
-                        <li key={p.id} className={styles.item}>
+                        <li key={p.id} className={`${styles.item} ${OTHERS.length === 1 ? styles.alone : ""}`}>
                             <ProjectCard project={p} />
                         </li>
                     ))}
