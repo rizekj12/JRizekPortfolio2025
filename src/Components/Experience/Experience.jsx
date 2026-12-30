@@ -78,8 +78,9 @@ export default function Experience() {
 
     useEffect(() => {
         // No ratio threshold: on phones the section is several screens tall,
-        // so a fixed share of it may never fit in the viewport.
-        const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "0px 0px -15% 0px" });
+        // so a fixed share of it may never fit in the viewport. Updates can
+        // arrive batched, so read the latest entry, not the first.
+        const io = new IntersectionObserver((entries) => setVisible(entries.at(-1).isIntersecting), { rootMargin: "0px 0px -15% 0px" });
         if (ref.current) io.observe(ref.current);
         return () => io.disconnect();
     }, []);

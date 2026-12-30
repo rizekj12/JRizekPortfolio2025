@@ -1,7 +1,9 @@
 // src/data/projects.js
+// Each entry: id, title, tags, description, tech, live, repo.
 // live / repo: full URL, or null to hide that link.
 // featured: true gives a project a full-width card above the others.
 // logo, story, detail, status and shots: only used by a featured project.
+// While this list is empty, the Projects section and its nav entry are hidden.
 export const PROJECTS = [
   {
     id: "triptai",

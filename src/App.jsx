@@ -6,6 +6,7 @@ import Experience from "./Components/Experience/Experience";
 import Projects from "./Components/Projects/Projects";
 import Contact from "./Components/Contact/Contact";
 import SideNav from "./Components/SideNav/SideNav";
+import { PROJECTS } from "./data/projects";
 
 
 export default function App() {
@@ -16,7 +17,7 @@ export default function App() {
         <AboutMe />
         <TechStacksShowcase />
         <Experience />
-        <Projects />
+        {PROJECTS.length > 0 && <Projects />}
         <Contact />
         <div id="page-end" style={{ height: 1 }} />
       </main>
