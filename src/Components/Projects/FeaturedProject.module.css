@@ -92,9 +92,9 @@
 .mainShot {
   top: 44px;
   left: 70px;
-  width: 620px;
+  width: 720px; /* tall enough to reach the card's bottom edge beside the copy */
   max-width: none;
-  border-radius: 27px;
+  border-radius: 31px;
 }
 .insetShot {
   bottom: 28px;
@@ -104,7 +104,7 @@
   box-shadow: 0 12px 30px rgba(43, 65, 66, 0.3);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .showcase {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -123,7 +123,7 @@
   .mainShot {
     top: 24px;
     left: 60px;
-    width: 480px;
+    width: max(480px, calc(100% - 30px)); /* always runs off the right edge */
     border-radius: 21px;
   }
   .insetShot {

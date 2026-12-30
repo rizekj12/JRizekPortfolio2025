@@ -21,6 +21,7 @@ function Showcase({ project: p }) {
                     {p.logo ? <img src={p.logo} alt={p.title} className={f.logo} /> : p.title}
                 </h3>
                 <p className={f.description}>{p.description}</p>
+                {p.story && <p className={f.detail}>{p.story}</p>}
                 {p.detail && <p className={f.detail}>{p.detail}</p>}
 
                 <ul role="list" className={f.tech} aria-label="Built with">
