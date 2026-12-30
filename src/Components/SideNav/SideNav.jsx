@@ -10,42 +10,40 @@ const SECTIONS = [
     { id: "contact", label: "Contact Me" },
 ];
 
+// Shown instead of the label on narrow screens, so every entry fits.
+const SHORT_LABELS = { about: "About", tech: "Tech", contact: "Contact" };
+
 export default function SideNav() {
     const [active, setActive] = useState(SECTIONS[0].id);
     const clickingRef = useRef(false);
     const unlockTimer = useRef(null);
+    const updateRef = useRef(null);
 
     useEffect(() => {
-        const els = SECTIONS.map(s => document.getElementById(s.id)).filter(Boolean);
-        if (!els.length) return;
-
-        const io = new IntersectionObserver(
-            (entries) => {
-                if (clickingRef.current) return;
-                const visible = entries
-                    .filter(e => e.isIntersecting)
-                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-                if (visible[0]?.target?.id) setActive(visible[0].target.id);
-            },
-            {
-                root: null,
-                // Favor the center of the screen; activate early
-                threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
-                rootMargin: "-25% 0px -50% 0px",
-            }
-        );
-
-        els.forEach(el => io.observe(el));
-
-        const onScroll = () => {
+        // The active section is the last one whose top has passed a line a bit
+        // above mid-screen; at the very bottom of the page it is the last one.
+        const update = () => {
             if (clickingRef.current) return;
-            if (window.scrollY < 140) setActive("hero");
+            const els = SECTIONS.map(s => document.getElementById(s.id)).filter(Boolean);
+            if (!els.length) return;
+            const line = window.innerHeight * 0.4;
+            const atEnd =
+                window.scrollY > 0 &&
+                window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+            const current = atEnd
+                ? els[els.length - 1]
+                : els.filter(el => el.getBoundingClientRect().top <= line).pop() ?? els[0];
+            setActive(current.id);
         };
-        window.addEventListener("scroll", onScroll, { passive: true });
+        updateRef.current = update;
+
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
 
         return () => {
-            io.disconnect();
-            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("scroll", update);
+            window.removeEventListener("resize", update);
             if (unlockTimer.current) clearTimeout(unlockTimer.current);
         };
     }, []);
@@ -55,7 +53,7 @@ export default function SideNav() {
         if (!el) return;
 
         setActive(id);                     // instant visual feedback
-        clickingRef.current = true;        // don’t let IO override during scroll
+        clickingRef.current = true;        // don’t let scroll tracking override meanwhile
         if (unlockTimer.current) clearTimeout(unlockTimer.current);
 
         const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -63,12 +61,13 @@ export default function SideNav() {
 
         unlockTimer.current = setTimeout(() => {
             clickingRef.current = false;
+            updateRef.current?.();
         }, 900);
     };
 
     return (
         <nav className={styles.sideNav} aria-label="Section navigation">
-            <div className={`${styles.surface} ${active === "hero" ? styles.darkBg : ""}`}>
+            <div className={styles.surface}>
                 <ul className={styles.list}>
                     {SECTIONS.map(({ id, label }) => {
                         const isActive = active === id;
@@ -76,10 +75,12 @@ export default function SideNav() {
                             <li key={id} className={styles.item}>
                                 <button
                                     className={`${styles.labelBtn} ${isActive ? styles.activeLabel : ""}`}
+                                    aria-label={label}
                                     aria-current={isActive ? "true" : "false"}
                                     onClick={() => handleClick(id)}
                                 >
-                                    {label}
+                                    <span className={styles.full}>{label}</span>
+                                    <span className={styles.short}>{SHORT_LABELS[id] ?? label}</span>
                                 </button>
                             </li>
                         );

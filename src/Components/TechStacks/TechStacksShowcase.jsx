@@ -57,7 +57,8 @@ export default function TechStacksShowcase() {
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
-        const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: .25 });
+        // Not a ratio threshold: on phones a section can be too tall to ever reach one.
+        const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "0px 0px -15% 0px" });
         if (ref.current) io.observe(ref.current);
         return () => io.disconnect();
     }, []);

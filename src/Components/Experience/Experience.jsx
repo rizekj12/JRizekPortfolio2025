@@ -77,7 +77,9 @@ export default function Experience() {
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
-        const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.2 });
+        // No ratio threshold: on phones the section is several screens tall,
+        // so a fixed share of it may never fit in the viewport.
+        const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "0px 0px -15% 0px" });
         if (ref.current) io.observe(ref.current);
         return () => io.disconnect();
     }, []);
