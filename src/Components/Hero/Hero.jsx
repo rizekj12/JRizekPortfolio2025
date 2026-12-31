@@ -68,6 +68,11 @@ export default function Hero() {
                     I build seamless digital experiences — from beautiful, responsive front-end designs to automated CI/CD workflows — combining creativity, precision, and expert technical consulting.
                 </p>
 
+                <a href="#projects" className={styles.projectLink}>
+                    Now building <strong>TriptAi</strong><span className={styles.wideOnly}>, an AI travel planner</span>
+                    <span aria-hidden="true"> ↓</span>
+                </a>
+
                 <div className={styles.heroIcons}>
                     <div className={styles.socials}>
                         <a
