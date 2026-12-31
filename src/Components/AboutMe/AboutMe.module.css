@@ -15,8 +15,14 @@
 .bg {
   position: absolute;
   inset: 0;
-  background: url("/imgs/aboutMeImg.jpg") center/cover no-repeat;
+  background: url("/imgs/aboutMeImg.webp") center/cover no-repeat;
   z-index: -2;
+}
+/* Portrait phones and tablets: a smaller, centre-cropped copy (same view) */
+@media (max-width: 768px) and (orientation: portrait) {
+  .bg {
+    background-image: url("/imgs/aboutMeImg-phone.webp");
+  }
 }
 .about::before {
   content: "";
