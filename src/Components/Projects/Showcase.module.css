@@ -1,0 +1,172 @@
+/* Each theme takes its colors from the product it shows */
+.showcase {
+  /* default, TriptAi: pale aqua, deep teal and gold */
+  --card-bg: linear-gradient(160deg, #e9f6f5, #cdeae8);
+  --card-text: #2b4142;
+  --card-muted: #44605e;
+  --button-text: #1f3a40;
+  --button-bg: #ff9f16;
+  --button-hover: #ffb04a;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--card-bg);
+  box-shadow: 0 10px 26px rgba(10, 10, 10, 0.1);
+  color: var(--card-text);
+}
+/* the dentist's site: warm cream, near-black and gold */
+.gold {
+  --card-bg: linear-gradient(160deg, #fbf7ee, #f0e4c8);
+  --card-text: #2a2318;
+  --card-muted: #62563f;
+  --button-text: #17120a;
+  --button-bg: #c9a55a;
+  --button-hover: #d9ba78;
+}
+.copy {
+  padding: 40px 12px 36px 40px;
+}
+.name {
+  margin: 0 0 18px;
+  font-size: 1.9rem;
+}
+.logo {
+  display: block;
+  width: auto;
+  height: 58px;
+}
+.description {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+.detail {
+  margin: 14px 0 0;
+  line-height: 1.6;
+  color: var(--card-muted);
+}
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tech li {
+  padding: 5px 11px;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--button-text);
+  transition: background 0.2s ease;
+}
+.links .primary {
+  background: var(--button-bg);
+}
+.links .primary:hover {
+  background: var(--button-hover);
+}
+.links .secondary {
+  border-color: var(--card-text);
+}
+.links .secondary:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.status {
+  margin: 14px 0 0;
+  font-size: 0.92rem;
+  color: var(--card-muted);
+}
+
+/* The main picture runs off the card's edge, with the inset in front of it */
+.shots {
+  position: relative;
+  min-height: 440px;
+}
+.shots img {
+  position: absolute;
+  height: auto;
+}
+.mainShot {
+  top: 44px;
+  left: 70px;
+  width: 720px; /* tall enough to reach the card's bottom edge beside the copy */
+  max-width: none;
+  border-radius: 31px;
+}
+.insetShot {
+  bottom: 28px;
+  left: 18px;
+  width: 215px;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(43, 65, 66, 0.3);
+}
+
+@media (max-width: 1000px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .copy {
+    padding: 28px 22px 8px;
+  }
+  .logo {
+    height: 46px;
+  }
+  .links a {
+    padding: 0 15px;
+  }
+  .shots {
+    min-height: 330px;
+  }
+  .mainShot {
+    top: 24px;
+    left: 60px;
+    width: max(480px, calc(100% - 30px)); /* always runs off the right edge */
+    border-radius: 21px;
+  }
+  .insetShot {
+    bottom: 20px;
+    left: 20px;
+    width: 165px;
+    border-radius: 11px;
+  }
+}
+/* Stacked but wide: a taller picture, so the inset stays clear of the main picture's heading */
+@media (min-width: 600px) and (max-width: 1000px) {
+  .shots {
+    min-height: 400px;
+  }
+  .mainShot {
+    border-radius: 31px;
+  }
+}
+
+/* One picture, no inset: small enough to keep its headline and portrait in view */
+.single .mainShot {
+  left: 30px;
+  width: 580px;
+}
+@media (max-width: 1000px) {
+  .single .mainShot {
+    left: 24px;
+    width: clamp(412px, 128%, 720px);
+  }
+}

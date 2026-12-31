@@ -1,11 +1,13 @@
 import React, { useEffect, useState, useRef } from "react";
 import styles from "./SideNav.module.css";
+import { PROJECTS } from "../../data/projects";
 
 const SECTIONS = [
     { id: "hero", label: "Intro" },
     { id: "about", label: "About Me" },
     { id: "tech", label: "Tech Stack" },
     { id: "experience", label: "Experience" },
+    ...(PROJECTS.length > 0 ? [{ id: "projects", label: "Projects" }] : []),
     { id: "contact", label: "Contact Me" },
 ];
 
