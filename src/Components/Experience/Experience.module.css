@@ -11,9 +11,15 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/imgs/profExpBG.png") center/cover no-repeat;
+  background: url("/imgs/profExpBG.webp") center/cover no-repeat;
   filter: brightness(0.4) saturate(1.2); /* darken a bit for readability */
   z-index: -2;
+}
+/* Portrait phones and tablets: a smaller, centre-cropped copy (same view) */
+@media (max-width: 768px) and (orientation: portrait) {
+  .section::before {
+    background-image: url("/imgs/profExpBG-phone.webp");
+  }
 }
 
 /* Soft gradient overlay (purple-blue tint) */

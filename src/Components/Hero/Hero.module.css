@@ -12,7 +12,13 @@
 .heroBg {
   position: absolute;
   inset: 0;
-  background: url("/imgs/bg.jpg") center/cover no-repeat;
+  background: url("/imgs/bg.webp") center/cover no-repeat;
+}
+/* Portrait phones and tablets: a smaller, centre-cropped copy (same view) */
+@media (max-width: 768px) and (orientation: portrait) {
+  .heroBg {
+    background-image: url("/imgs/bg-phone.webp");
+  }
 }
 
 /* Single centered content block */
