@@ -1,301 +1,201 @@
 .hero {
+  --skyline: 41%;
   position: relative;
+  isolation: isolate;
   min-height: 100vh;
   min-height: 100svh;
-  display: grid;
-  place-items: center;
-  /* bottom space keeps the contact links clear of the fixed nav bar */
-  padding: 24px 0 104px;
+  /* bottom space keeps the links clear of the fixed nav bar */
+  padding: clamp(28px, 7vh, 88px) 24px 104px;
   overflow: hidden;
+  text-align: center;
+  color: #fff;
 }
 
-.heroBg {
+/* Clear sky behind the words, with the skyline photo only along the bottom */
+.sky {
   position: absolute;
   inset: 0;
-  background: url("/imgs/bg.webp") center/cover no-repeat;
+  z-index: -1;
+  background: linear-gradient(#3b2167, #7a359c 42%, #a5429f 62%);
 }
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--skyline);
+  background: url("/imgs/bg.webp") center 24% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 45%);
+  mask-image: linear-gradient(transparent, #000 45%);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: rise 520ms ease both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content {
+    animation: none;
+  }
+}
+
+.portrait {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 14px;
+}
+
+.name {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.roles {
+  margin-top: 14px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.facts {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+.roles span,
+.facts span {
+  white-space: nowrap;
+}
+.roles span:not(:last-child)::after,
+.facts span:not(:last-child)::after {
+  content: "·";
+  margin: 0 0.2em 0 0.45em;
+}
+
+.intro {
+  margin-top: 12px;
+  max-width: 30em;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.actions a {
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+/* Link to the featured project, in TriptAi's own colors */
+.actions .projectLink {
+  background: #cdeae8;
+  color: #2b4142;
+}
+.actions .projectLink:hover {
+  background: #fff;
+}
+.actions .resumeLink {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+.actions .resumeLink:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.icons {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+.icons a {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+.icons a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.icons svg {
+  width: 21px;
+  height: 21px;
+  fill: #fff;
+}
+.actions a:focus-visible,
+.icons a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    --skyline: 34%;
+  }
+  .roles {
+    font-size: 1.05rem;
+  }
+  .intro {
+    font-size: 1.05rem;
+  }
+}
+
+/* Short windows: tighter words and a lower skyline, so they stay apart */
+@media (max-height: 760px) {
+  .hero {
+    --skyline: 30%;
+    padding-top: 20px;
+  }
+  .portrait {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 8px;
+  }
+  .name {
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+  }
+  .roles,
+  .intro,
+  .facts {
+    margin-top: 8px;
+  }
+  .actions {
+    margin-top: 14px;
+  }
+}
+
 /* Portrait phones and tablets: a smaller, centre-cropped copy (same view) */
 @media (max-width: 768px) and (orientation: portrait) {
-  .heroBg {
+  .sky::after {
     background-image: url("/imgs/bg-phone.webp");
   }
 }
 
-/* Single centered content block */
-.heroCenter {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  z-index: 2;
-  width: min(90%, 620px);
-  padding: 0 24px;
-}
-
-.portrait {
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid #fff;
-  box-shadow: var(--shadow-md);
-  margin-top: 8px;
-  margin-bottom: 16px;
-}
-
-.heroName {
-  color: #fff;
-  font-size: clamp(2rem, 6vw, 3.4rem);
-  margin: 0 0 12px;
-  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-}
-
-.heroRoles {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-
-.heroRoles p {
-  color: #fff;
-  margin: 0;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-}
-
-/* Stats row — flows inline within the centered column */
-.topStats {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 20px;
-  width: 100%;
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.statPrimary {
-  font-weight: 800;
-  font-size: 0.98rem;
-  line-height: 1.1;
-  color: #fff;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-}
-
-.statLabel {
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.75);
-  margin-top: 2px;
-}
-
-.sep {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: linear-gradient(45deg, var(--grad-start), var(--grad-mid), var(--grad-end));
-  opacity: 0.9;
-}
-
-.heroIntro {
-  text-align: center;
-  max-width: 90%;
-  font-size: 1rem;
-  line-height: 1.6;
-  font-weight: 500;
-  margin: 0 0 4px;
-  color: #fff;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-}
-
-.heroIcons {
-  display: flex;
-  gap: 18px;
-  margin-top: 18px;
-}
-
-/* Social buttons — glassmorphic for dark background */
-.socials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-
-.socialBtn {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 12px;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-}
-
-.socialBtn:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.28);
-  border-color: rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-}
-
-.socialSvg {
-  width: 18px;
-  height: 18px;
-}
-
-.iconPath {
-  fill: rgba(255, 255, 255, 0.9);
-  transition: fill 0.3s ease;
-}
-
-.socialBtn:hover .iconPath {
-  fill: url(#gradIcon);
-}
-
-/* Contact row — glassmorphic for dark background */
-.contactRow {
-  margin-top: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.contactItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #fff;
-  text-decoration: none;
-  font-size: 0.92rem;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-}
-
-.contactItem:hover {
-  background: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-  transform: translateY(-1px);
-  color: #fff;
-}
-
-.contactIcon {
-  width: 16px;
-  height: 16px;
-  display: block;
-  fill: currentColor;
-}
-
-.contactItem:hover .contactIcon {
-  fill: url(#heroIconGrad);
-}
-
-/* heroInner is the animatable child */
-.heroInner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-
-/* Animations */
-.fadeItem {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 420ms ease, transform 520ms ease;
-}
-
-.inView .fadeItem {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.inView .portrait {
-  transition-delay: 120ms;
-}
-
-.inView .heroIntro {
-  transition-delay: 200ms;
-}
-
-.inView .heroIcons {
-  transition-delay: 280ms;
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .heroCenter {
-    width: min(94%, 520px);
-    padding: 0 16px;
+/* Small phones: both buttons stay on one line */
+@media (max-width: 389px) {
+  .actions {
+    gap: 8px;
   }
-
-  .portrait {
-    width: 130px;
-    height: 130px;
-  }
-
-  .topStats {
-    gap: 12px;
-  }
-
-  .statPrimary {
-    font-size: 0.95rem;
-  }
-
-  .statLabel {
-    font-size: 0.8rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .contactItem {
-    font-size: 0.9rem;
-    width: 90%;
-    justify-content: center;
-  }
-}
-
-/* Link to the featured project, in TriptAi's own colors */
-.projectLink {
-  margin-top: 14px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: #cdeae8;
-  color: #2b4142;
-  font-size: 0.95rem;
-  text-decoration: none;
-  transition: background 0.2s ease;
-}
-.projectLink:hover {
-  background: #fff;
-  color: #2b4142;
-}
-
-/* Phone and email share a row on wide screens, so the link above fits over the nav bar */
-@media (min-width: 769px) {
-  .contactRow {
-    flex-direction: row;
-    justify-content: center;
-  }
-}
-@media (max-width: 480px) {
-  .wideOnly {
-    display: none;
+  .actions a {
+    padding-inline: 14px;
   }
 }

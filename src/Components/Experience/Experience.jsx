@@ -104,15 +104,28 @@ const ROLES = [
     },
 ];
 
+// Older roles stay hidden until the button below the list is clicked.
+const RECENT_ROLES = 3;
+
 export default function Experience() {
     const ref = useRef(null);
     const [visible, setVisible] = useState(false);
+    const [showAll, setShowAll] = useState(false);
+
+    const toggle = () => {
+        // Closing removes the cards above the button, so go back to the section top.
+        if (showAll) ref.current?.scrollIntoView({ block: "start" });
+        setShowAll(!showAll);
+    };
 
     useEffect(() => {
         // No ratio threshold: on phones the section is several screens tall,
-        // so a fixed share of it may never fit in the viewport. Updates can
-        // arrive batched, so read the latest entry, not the first.
-        const io = new IntersectionObserver((entries) => setVisible(entries.at(-1).isIntersecting), { rootMargin: "0px 0px -15% 0px" });
+        // so a fixed share of it may never fit in the viewport.
+        const io = new IntersectionObserver((entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            setVisible(true);
+            io.disconnect();
+        }, { rootMargin: "0px 0px -15% 0px" });
         if (ref.current) io.observe(ref.current);
         return () => io.disconnect();
     }, []);
@@ -122,8 +135,8 @@ export default function Experience() {
             <div className={styles.inner}>
                 <h2 id="exp-title" className={`${styles.title}`}>Professional Experience</h2>
 
-                <ol className={styles.timeline}>
-                    {ROLES.map((r, idx) => (
+                <ol id="exp-roles" className={styles.timeline}>
+                    {(showAll ? ROLES : ROLES.slice(0, RECENT_ROLES)).map((r, idx) => (
                         <li key={r.title + idx} className={styles.item}>
                             {/* timeline node */}
                             <span className={styles.node} aria-hidden="true">
@@ -150,6 +163,10 @@ export default function Experience() {
                         </li>
                     ))}
                 </ol>
+
+                <button type="button" className={styles.more} aria-expanded={showAll} aria-controls="exp-roles" onClick={toggle}>
+                    {showAll ? "Show less" : "View more of my work experience"}
+                </button>
             </div>
         </section>
     );

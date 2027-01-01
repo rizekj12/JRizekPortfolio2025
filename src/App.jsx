@@ -15,9 +15,9 @@ export default function App() {
       <main className="main-column">
         <Hero />
         <AboutMe />
+        {PROJECTS.length > 0 && <Projects />}
         <TechStacksShowcase />
         <Experience />
-        {PROJECTS.length > 0 && <Projects />}
         <Contact />
         <div id="page-end" style={{ height: 1 }} />
       </main>

@@ -1,52 +1,46 @@
+/* Split in two: the photo fills one half edge to edge, the words sit on white */
 .about {
-  position: relative;
-  min-height: 120vh;
   display: grid;
-  place-items: center;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #fff;
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-  isolation: isolate;
+  transition: opacity 0.6s ease-out;
 }
 .visible {
   opacity: 1;
-  transform: none;
 }
-.bg {
+.photo {
+  position: relative;
+}
+.photo img {
   position: absolute;
   inset: 0;
-  background: url("/imgs/aboutMeImg.webp") center/cover no-repeat;
-  z-index: -2;
-}
-/* Portrait phones and tablets: a smaller, centre-cropped copy (same view) */
-@media (max-width: 768px) and (orientation: portrait) {
-  .bg {
-    background-image: url("/imgs/aboutMeImg-phone.webp");
-  }
-}
-.about::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.25),
-    rgba(0, 0, 0, 0.3) 50%,
-    rgba(0, 0, 0, 0.25)
-  );
-  z-index: -1;
-}
-.inner {
-  width: min(var(--container), 94%);
-  margin: 0 auto;
-  padding: 80px 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 60%; /* keeps Josh, on the right of the photo, in view */
 }
 .card {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(8px);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-md);
-  padding: clamp(24px, 4vw, 42px);
+  align-self: center;
+  max-width: 600px;
+  padding: 80px clamp(32px, 5vw, 80px);
+}
+@media (max-width: 768px) {
+  .about {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .photo {
+    aspect-ratio: 1;
+  }
+  .card {
+    padding: 48px 5% 64px;
+  }
+}
+.card h2 {
+  font-size: clamp(2rem, 3vw, 2.6rem);
 }
 .card h2::after {
   content: "";

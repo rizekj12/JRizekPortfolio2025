@@ -29,9 +29,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(75, 108, 183, 0.45) 0%,
-    rgba(136, 42, 152, 0.55) 60%,
-    rgba(207, 35, 207, 0.45) 100%
+    rgb(var(--start-rgb) / 0.45) 0%,
+    rgb(var(--mid-rgb) / 0.55) 60%,
+    rgb(var(--end-rgb) / 0.45) 100%
   );
   z-index: -1;
   mix-blend-mode: overlay;
@@ -43,7 +43,6 @@
 .title {
   margin: 0 0 28px 0;
   font-size: clamp(2rem, 3vw, 2.6rem);
-  text-align: center;
   color: white;
 }
 
@@ -157,11 +156,11 @@
   white-space: nowrap;
   font-size: 0.9rem;
   color: #2b2b2b;
-  background: rgba(136, 42, 152, 0.1);
-  border: 1px solid rgba(136, 42, 152, 0.25);
+  background: rgb(var(--mid-rgb) / 0.1);
+  border: 1px solid rgb(var(--mid-rgb) / 0.25);
   padding: 8px 12px;
   border-radius: 999px;
-  box-shadow: 0 6px 16px rgba(136, 42, 152, 0.12);
+  box-shadow: 0 6px 16px rgb(var(--mid-rgb) / 0.12);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease,
     border-color 0.2s ease;
 }
@@ -211,7 +210,7 @@
     var(--grad-mid),
     var(--grad-end)
   );
-  box-shadow: 0 0 0 6px rgba(136, 42, 152, 0.12), 0 4px 14px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 0 6px rgb(var(--mid-rgb) / 0.12), 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
 .item:hover .dates,
@@ -219,12 +218,12 @@
   transform: translateY(-1px);
   background: linear-gradient(
     45deg,
-    rgba(75, 108, 183, 0.14),
-    rgba(136, 42, 152, 0.18),
-    rgba(207, 35, 207, 0.14)
+    rgb(var(--start-rgb) / 0.14),
+    rgb(var(--mid-rgb) / 0.18),
+    rgb(var(--end-rgb) / 0.14)
   );
-  border-color: rgba(136, 42, 152, 0.35);
-  box-shadow: 0 8px 20px rgba(136, 42, 152, 0.18);
+  border-color: rgb(var(--mid-rgb) / 0.35);
+  box-shadow: 0 8px 20px rgb(var(--mid-rgb) / 0.18);
 }
 
 /* Make sure no list marker ever shows near the title area */
@@ -254,4 +253,26 @@
 .item:focus-within .card {
   transform: translateY(-2px);
   box-shadow: 0 12px 30px rgba(10, 10, 10, 0.1);
+}
+
+/* Shows or hides the older roles */
+.more {
+  display: block;
+  margin: 0 auto;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.more:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.more:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }

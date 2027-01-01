@@ -2,6 +2,11 @@
   --grad-start: #4b6cb7;
   --grad-mid: #882a98;
   --grad-end: #cf23cf;
+  --start-rgb: 75 108 183;
+  --mid-rgb: 136 42 152;
+  --end-rgb: 207 35 207;
+  --nav-bg: rgba(20, 14, 38, 0.94);
+  --tint: #f8f6fc;
   --bg: #0b0b0b;
   --text: #1a1a1a;
   --text-invert: #fff;
