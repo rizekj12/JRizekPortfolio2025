@@ -19,7 +19,13 @@ export default function Hero() {
         <header id="hero" className={styles.hero} aria-label="Hero">
             <div className={styles.sky} aria-hidden="true" />
             <div className={styles.content}>
-                <img className={styles.portrait} src="/imgs/photoJosh.jpg" alt="Portrait of Joshua Rizek" />
+                <img
+                    className={styles.portrait}
+                    src="/imgs/portrait-440.webp"
+                    srcSet="/imgs/portrait-220.webp 220w, /imgs/portrait-440.webp 440w, /imgs/portrait-660.webp 660w"
+                    sizes="(max-width: 768px) 112px, 200px"
+                    alt="Portrait of Joshua Rizek"
+                />
                 <h1 className={styles.name}>Joshua Rizek</h1>
                 <p className={styles.roles}>
                     <span>Full-Stack Engineer</span> <span>DevOps Engineer</span> <span>Consultant</span>
