@@ -270,3 +270,32 @@
     justify-content: center;
   }
 }
+
+/* Link to the featured project, in TriptAi's own colors */
+.projectLink {
+  margin-top: 14px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #cdeae8;
+  color: #2b4142;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.projectLink:hover {
+  background: #fff;
+  color: #2b4142;
+}
+
+/* Phone and email share a row on wide screens, so the link above fits over the nav bar */
+@media (min-width: 769px) {
+  .contactRow {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+@media (max-width: 480px) {
+  .wideOnly {
+    display: none;
+  }
+}
