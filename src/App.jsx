@@ -1,5 +1,5 @@
 import React from 'react';
-import Hero from "./preview/HeroOptions";
+import Hero from "./Components/Hero/Hero";
 import AboutMe from "./Components/AboutMe/AboutMe";
 import TechStacksShowcase from "./Components/TechStacks/TechStacksShowcase";
 import Experience from "./Components/Experience/Experience";
