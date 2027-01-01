@@ -199,3 +199,19 @@
     padding-inline: 14px;
   }
 }
+
+/* Larger portrait on desktop, scaled to the window height so the words stay clear of the skyline */
+@media (min-width: 769px) {
+  .hero {
+    padding-top: clamp(20px, 5vh, 72px);
+  }
+  .portrait {
+    width: clamp(104px, 22vh, 220px);
+    height: clamp(104px, 22vh, 220px);
+  }
+}
+@media (min-width: 769px) and (min-height: 761px) {
+  .hero {
+    --skyline: 35%;
+  }
+}
