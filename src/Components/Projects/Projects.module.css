@@ -1,7 +1,7 @@
 .section {
   padding: 80px 0;
   color: #1a1a1a;
-  background: #fff;
+  background: var(--tint);
 }
 .inner {
   width: min(1040px, 90%);

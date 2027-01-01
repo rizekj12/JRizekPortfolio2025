@@ -1,36 +1,42 @@
+/* Split in two: the photo fills one half edge to edge, the words sit on white */
 .about {
-  background: var(--tint);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #fff;
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transition: opacity 0.6s ease-out;
 }
 .visible {
   opacity: 1;
-  transform: none;
-}
-.inner {
-  width: min(1040px, 90%);
-  margin: 0 auto;
-  padding: 96px 0;
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
 }
 .photo {
+  position: relative;
+}
+.photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  border-radius: 20px;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 60%; /* keeps Josh, on the right of the photo, in view */
+}
+.card {
+  align-self: center;
+  max-width: 600px;
+  padding: 80px clamp(32px, 5vw, 80px);
 }
 @media (max-width: 768px) {
-  .inner {
+  .about {
     grid-template-columns: 1fr;
-    padding: 64px 0;
+    min-height: 0;
   }
   .photo {
     aspect-ratio: 1;
-    object-fit: cover;
-    object-position: center 35%;
+  }
+  .card {
+    padding: 48px 5% 64px;
   }
 }
 .card h2 {
