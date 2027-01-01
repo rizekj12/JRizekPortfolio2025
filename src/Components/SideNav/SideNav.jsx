@@ -5,9 +5,9 @@ import { PROJECTS } from "../../data/projects";
 const SECTIONS = [
     { id: "hero", label: "Intro" },
     { id: "about", label: "About Me" },
+    ...(PROJECTS.length > 0 ? [{ id: "projects", label: "Projects" }] : []),
     { id: "tech", label: "Tech Stack" },
     { id: "experience", label: "Experience" },
-    ...(PROJECTS.length > 0 ? [{ id: "projects", label: "Projects" }] : []),
     { id: "contact", label: "Contact Me" },
 ];
 

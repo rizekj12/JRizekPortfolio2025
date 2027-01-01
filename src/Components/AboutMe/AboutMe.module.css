@@ -1,52 +1,40 @@
 .about {
-  position: relative;
-  min-height: 120vh;
-  display: grid;
-  place-items: center;
+  background: var(--tint);
   opacity: 0;
   transform: translateY(40px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-  isolation: isolate;
 }
 .visible {
   opacity: 1;
   transform: none;
 }
-.bg {
-  position: absolute;
-  inset: 0;
-  background: url("/imgs/aboutMeImg.webp") center/cover no-repeat;
-  z-index: -2;
+.inner {
+  width: min(1040px, 90%);
+  margin: 0 auto;
+  padding: 96px 0;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
 }
-/* Portrait phones and tablets: a smaller, centre-cropped copy (same view) */
-@media (max-width: 768px) and (orientation: portrait) {
-  .bg {
-    background-image: url("/imgs/aboutMeImg-phone.webp");
+.photo {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+@media (max-width: 768px) {
+  .inner {
+    grid-template-columns: 1fr;
+    padding: 64px 0;
+  }
+  .photo {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 35%;
   }
 }
-.about::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.25),
-    rgba(0, 0, 0, 0.3) 50%,
-    rgba(0, 0, 0, 0.25)
-  );
-  z-index: -1;
-}
-.inner {
-  width: min(var(--container), 94%);
-  margin: 0 auto;
-  padding: 80px 0;
-}
-.card {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(8px);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-md);
-  padding: clamp(24px, 4vw, 42px);
+.card h2 {
+  font-size: clamp(2rem, 3vw, 2.6rem);
 }
 .card h2::after {
   content: "";

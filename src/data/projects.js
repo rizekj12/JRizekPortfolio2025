@@ -28,12 +28,12 @@ export const PROJECTS = [
   },
   {
     id: "dental-site",
-    title: "Stephanny Morales Alvarez",
+    title: "Dental practice website",
     featured: true,
     theme: "gold",
     tags: ["Client Site"],
     description:
-      "A portfolio site I built for a dentist in Cali, Colombia. Patients can read about services, see results and message the clinic, in Spanish or English.",
+      "A portfolio site I built for Stephanny Morales Alvarez, a dentist in Cali, Colombia. Patients can read about services, see results and message the clinic, in Spanish or English.",
     detail:
       "A private admin page handles updates: post news, add photos and drag them into order.",
     tech: ["React", "Vite", "Material UI", "Firebase", "GitHub Actions"],

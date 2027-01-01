@@ -1,10 +1,10 @@
 .stack {
-  background: #fff;
+  background: var(--tint);
   color: var(--text);
   padding: 80px 0;
 }
 .inner {
-  width: min(1040px, 88%);
+  width: min(1040px, 90%);
   margin: 0 auto;
 }
 .header {
@@ -18,30 +18,6 @@
 .title {
   margin: 0;
   font-size: clamp(2rem, 3.2vw, 2.6rem);
-}
-
-.pills {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.pill {
-  padding: 8px 12px;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  cursor: pointer;
-  background: rgba(10, 10, 10, 0.05);
-  border: 1px solid rgba(10, 10, 10, 0.08);
-  transition: 0.2s;
-}
-.pill:hover {
-  background: rgba(10, 10, 10, 0.08);
-  transform: translateY(-1px);
-}
-.active {
-  background: rgba(136, 42, 152, 0.12);
-  border-color: rgba(136, 42, 152, 0.22);
-  box-shadow: 0 6px 14px rgba(136, 42, 152, 0.12);
 }
 
 .row {
@@ -64,30 +40,26 @@
 
 .cat {
   margin: 0;
-  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
-  text-transform: uppercase;
+  font-size: 1.2rem;
   font-weight: 800;
-  letter-spacing: 0.6px;
 }
 
 /* chip layout (flex-wrap to avoid overlap) */
 .items {
+  padding: 0;
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 14px;
+  gap: 8px;
 }
 .chip {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: rgba(10, 10, 10, 0.04);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fff;
   border: 1px solid rgba(10, 10, 10, 0.06);
-  width: auto;
-  max-width: 240px;
-  flex: 1 1 220px;
-  box-sizing: border-box;
   opacity: 0;
   transform: translateY(8px);
   animation: chipIn 0.45s ease forwards;
@@ -95,7 +67,6 @@
 }
 .chip:hover {
   transform: translateY(-2px);
-  background: rgba(10, 10, 10, 0.06);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 .icon {
@@ -121,31 +92,12 @@
   }
 }
 
-@media (max-width: 980px) {
-  .row {
-    grid-template-columns: 160px 1fr;
-  }
-  .chip {
-    flex: 1 1 180px;
-    max-width: 200px;
-  }
-}
-@media (max-width: 560px) {
+@media (max-width: 720px) {
   .row {
     grid-template-columns: 1fr;
   }
-  .chip {
-    flex: 1 1 100%;
-    max-width: 100%;
-  }
-  .inner {
-    width: 92%;
-  }
 }
 
-/* --- Brand hover colors (Devicon uses ::before) --- */
-
-/* React */
 .chip:hover :global(.devicon-react-original),
 .chip:hover :global(.devicon-react-original):before {
   color: #61dafb !important;

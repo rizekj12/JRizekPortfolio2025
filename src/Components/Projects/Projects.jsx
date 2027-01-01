@@ -12,7 +12,11 @@ export default function Projects() {
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
-        const io = new IntersectionObserver((entries) => setVisible(entries.at(-1).isIntersecting), { threshold: 0.1 });
+        const io = new IntersectionObserver((entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            setVisible(true);
+            io.disconnect();
+        }, { threshold: 0.1 });
         if (ref.current) io.observe(ref.current);
         return () => io.disconnect();
     }, []);

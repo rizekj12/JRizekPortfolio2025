@@ -22,7 +22,7 @@ export default function Hero() {
                 <img className={styles.portrait} src="/imgs/photoJosh.jpg" alt="Portrait of Joshua Rizek" />
                 <h1 className={styles.name}>Joshua Rizek</h1>
                 <p className={styles.roles}>
-                    <span>Front-End Developer</span> <span>DevOps Engineer</span> <span>Consultant</span>
+                    <span>Full-Stack Engineer</span> <span>DevOps Engineer</span> <span>Consultant</span>
                 </p>
                 <p className={styles.intro}>
                     I build responsive front ends and the automated CI/CD workflows that ship them.

@@ -104,15 +104,44 @@ const ROLES = [
     },
 ];
 
+// Roles after these fold into one line each, which opens when clicked.
+const OPEN_ROLES = 3;
+
+function Heading({ role: r }) {
+    return (
+        <>
+            <div className={styles.hgroup}>
+                <h3 className={styles.role}>{r.title}</h3>
+                <p className={styles.meta}>
+                    <span className={styles.company}>{r.company}</span>
+                    {r.location ? <> · <span>{r.location}</span></> : null}
+                </p>
+            </div>
+            <span className={styles.dates} aria-label="Dates">{r.dates}</span>
+        </>
+    );
+}
+
+function Bullets({ items }) {
+    return (
+        <ul className={styles.bullets}>
+            {items.map((b) => <li key={b}>{b}</li>)}
+        </ul>
+    );
+}
+
 export default function Experience() {
     const ref = useRef(null);
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
         // No ratio threshold: on phones the section is several screens tall,
-        // so a fixed share of it may never fit in the viewport. Updates can
-        // arrive batched, so read the latest entry, not the first.
-        const io = new IntersectionObserver((entries) => setVisible(entries.at(-1).isIntersecting), { rootMargin: "0px 0px -15% 0px" });
+        // so a fixed share of it may never fit in the viewport.
+        const io = new IntersectionObserver((entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            setVisible(true);
+            io.disconnect();
+        }, { rootMargin: "0px 0px -15% 0px" });
         if (ref.current) io.observe(ref.current);
         return () => io.disconnect();
     }, []);
@@ -130,23 +159,17 @@ export default function Experience() {
                                 <span className={styles.nodeInner} />
                             </span>
 
-                            {/* card */}
-                            <article className={styles.card}>
-                                <header className={styles.header}>
-                                    <div className={styles.hgroup}>
-                                        <h3 className={styles.role}>{r.title}</h3>
-                                        <p className={styles.meta}>
-                                            <span className={styles.company}>{r.company}</span>
-                                            {r.location ? <> · <span>{r.location}</span></> : null}
-                                        </p>
-                                    </div>
-                                    <span className={styles.dates} aria-label="Dates">{r.dates}</span>
-                                </header>
-
-                                <ul className={styles.bullets}>
-                                    {r.bullets.map((b, i) => <li key={i}>{b}</li>)}
-                                </ul>
-                            </article>
+                            {idx < OPEN_ROLES ? (
+                                <article className={styles.card}>
+                                    <header className={styles.header}><Heading role={r} /></header>
+                                    <Bullets items={r.bullets} />
+                                </article>
+                            ) : (
+                                <details className={`${styles.card} ${styles.folded}`}>
+                                    <summary className={styles.header}><Heading role={r} /></summary>
+                                    <Bullets items={r.bullets} />
+                                </details>
+                            )}
                         </li>
                     ))}
                 </ol>

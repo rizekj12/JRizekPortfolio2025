@@ -1,7 +1,12 @@
 :root {
-  --grad-start: #4b6cb7;
-  --grad-mid: #882a98;
-  --grad-end: #cf23cf;
+  --grad-start: #2b7a78;
+  --grad-mid: #1f6b4a;
+  --grad-end: #5c8a2c;
+  --start-rgb: 43 122 120;
+  --mid-rgb: 31 107 74;
+  --end-rgb: 92 138 44;
+  --nav-bg: rgba(10, 32, 26, 0.94);
+  --tint: #f3f7f1;
   --bg: #0b0b0b;
   --text: #1a1a1a;
   --text-invert: #fff;
