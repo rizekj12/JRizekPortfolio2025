@@ -1,0 +1,57 @@
+/* Preview-only switcher */
+.ho-switch { position: sticky; top: 0; z-index: 3000; display: flex; justify-content: center; gap: 4px; padding: 8px; background: #fff; border-bottom: 1px solid #ddd; }
+.ho-switch button { min-height: 40px; padding: 6px 14px; border: 0; border-radius: 999px; background: transparent; color: #241533; font-size: .9rem; white-space: nowrap; }
+.ho-switch button[aria-pressed="true"] { background: #241533; color: #fff; }
+
+/* Shared cleaner layout */
+.ho { --fg: #fff; --soft: rgba(255,255,255,.82); --line: rgba(255,255,255,.4); position: relative; min-height: calc(100svh - 57px); display: grid; align-items: center; padding: 40px 0 112px; overflow: hidden; color: var(--fg); isolation: isolate; }
+.ho-bg { position: absolute; inset: 0; z-index: -1; }
+.ho-in { width: min(1100px, 100% - 48px); margin: 0 auto; }
+.ho h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.05; letter-spacing: -.025em; }
+.ho-face { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; margin-bottom: 24px; }
+.ho-roles { margin-top: 14px; font-size: 1.15rem; font-weight: 600; }
+.ho-facts { margin-top: 16px; font-size: .95rem; color: var(--soft); }
+.ho-roles span, .ho-facts span { white-space: nowrap; }
+.ho-roles span:not(:last-child)::after, .ho-facts span:not(:last-child)::after { content: "·"; margin: 0 .2em 0 .45em; }
+.ho-intro { margin-top: 18px; max-width: 30em; font-size: 1.15rem; line-height: 1.55; color: var(--soft); text-wrap: balance; }
+.ho-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.ho-row a { min-height: 46px; padding: 10px 20px; border-radius: 999px; color: var(--fg); border: 1px solid var(--line); text-decoration: none; }
+.ho-row .ho-main { background: #cdeae8; border-color: #cdeae8; color: #2b4142; }
+.ho-icons { display: flex; gap: 4px; margin: 16px 0 0 -12px; }
+.ho-icons a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+.ho-icons a:hover { background: color-mix(in srgb, var(--fg) 15%, transparent); }
+.ho-icons svg { width: 21px; height: 21px; fill: var(--fg); }
+
+/* A: same photo, text on a quiet left side */
+.ho-a .ho-bg { background: linear-gradient(90deg, #2a1440 0%, rgba(42,20,64,.96) 34%, rgba(42,20,64,.45) 62%, rgba(42,20,64,0) 85%), url("/imgs/bg.webp") 70% center/cover no-repeat; }
+
+/* B: same photo, lowered so the words sit on clear sky */
+.ho-b { align-items: start; padding-top: clamp(28px, 5vh, 60px); text-align: center; }
+.ho-b .ho-bg { background: linear-gradient(#3b2167, #7a359c 42%, #a5429f 62%); }
+.ho-b .ho-bg::after { content: ""; position: absolute; inset: auto 0 0; height: 41%; background: url("/imgs/bg.webp") center 24%/cover no-repeat; mask-image: linear-gradient(transparent, #000 45%); -webkit-mask-image: linear-gradient(transparent, #000 45%); }
+.ho-b .ho-face { margin: 0 auto 14px; width: 112px; height: 112px; }
+.ho-b .ho-intro { margin-inline: auto; margin-top: 12px; }
+.ho-b .ho-facts { margin-top: 10px; }
+.ho-b .ho-row { justify-content: center; margin-top: 20px; }
+.ho-b .ho-icons { justify-content: center; margin: 8px 0 0; }
+
+/* C and D: no photo behind the words, portrait becomes the picture */
+.ho-c .ho-bg { background: radial-gradient(50% 65% at 82% 38%, #a62fb0 0%, transparent 100%), radial-gradient(55% 75% at 50% 105%, #4b6cb7 0%, transparent 100%), #24123c; }
+.ho-d { --fg: #1c1228; --soft: #574d63; --line: #b9b0c4; }
+.ho-d .ho-bg { background: #fff; }
+.ho-d h1 { color: #882a98; }
+@media (min-width: 769px) {
+  .ho-c .ho-in, .ho-d .ho-in { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; }
+  .ho-c .ho-face, .ho-d .ho-face { order: 2; width: 100%; height: auto; aspect-ratio: 5/6; max-height: 62vh; border-radius: 28px; margin: 0; object-position: 50% 30%; }
+}
+
+@media (max-width: 768px) {
+  .ho-switch button { padding: 6px 12px; }
+  .ho-switch span { display: none; }
+  .ho { padding: 28px 0 104px; }
+  .ho-face { width: 112px; height: 112px; margin-bottom: 18px; }
+  .ho-roles { font-size: 1.05rem; }
+  .ho-intro { font-size: 1.05rem; }
+  .ho-a .ho-bg { background: linear-gradient(#2a1440 0%, rgba(42,20,64,.9) 50%, rgba(42,20,64,.35) 100%), url("/imgs/bg-phone.webp") center/cover no-repeat; }
+  .ho-b .ho-bg::after { height: 34%; background-image: url("/imgs/bg-phone.webp"); }
+}
